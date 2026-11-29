@@ -1,3 +1,4 @@
+import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import type { NavigatorScreenParams } from '@react-navigation/native';
 import LaunchScreen from '../screens/LaunchScreen';
@@ -42,30 +43,49 @@ export type RootStackParamList = {
   EditProfile: undefined;
 };
 
+import { AddExpenseScreen } from '../screens/AddExpenseScreen';
+import { CalendarScreen } from '../screens/CalendarScreen';
+import { CategoryDetailScreen } from '../screens/CategoryDetailScreen';
+import { EditProfileScreen } from '../screens/EditProfileScreen';
+import {
+  AccountBalanceScreen,
+  NotificationScreen,
+  OnlineSupportScreen,
+  QuickAnalysisScreen,
+  SecurityScreen,
+  SettingsScreen,
+} from '../screens/MoreScreens';
+import { SearchScreen } from '../screens/SearchScreen';
+import { RootStackParamList } from '../types';
+import { MainTabs } from './MainTabs';
+
+
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
-export default function RootNavigator() {
+export const RootNavigator: React.FC = () => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Launch" component={LaunchScreen} />
-      <Stack.Screen name="Onboarding" component={OnboardingScreen} />
-      <Stack.Screen name="Login" component={LoginScreen} />
-      <Stack.Screen name="SignUp" component={SignUpScreen} />
-      <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
-      <Stack.Screen name="SecurityPin" component={SecurityPinScreen} />
-      <Stack.Screen name="NewPassword" component={NewPasswordScreen} />
-      <Stack.Screen name="PasswordChanged" component={PasswordChangedScreen} />
-      <Stack.Screen name="Fingerprint" component={FingerprintScreen} />
-      <Stack.Screen name="Main" component={MainTabs} />
-      <Stack.Screen name="Notification" component={NotificationScreen} />
-      <Stack.Screen name="AccountBalance" component={AccountBalanceScreen} />
+      <Stack.Screen name="MainTabs" component={MainTabs} />
+      <Stack.Screen name="Search" component={SearchScreen} />
+      <Stack.Screen name="Calendar" component={CalendarScreen} />
+      <Stack.Screen name="CategoryDetail" component={CategoryDetailScreen} />
+      <Stack.Screen name="AddExpense" component={AddExpenseScreen} />
+      <Stack.Screen name="EditProfile" component={EditProfileScreen} />
+      <Stack.Screen name="Notifications" component={NotificationScreen} />
+      <Stack.Screen name="Security" component={SecurityScreen} />
+      <Stack.Screen name="Settings" component={SettingsScreen} />
+      <Stack.Screen name="OnlineSupport" component={OnlineSupportScreen} />
       <Stack.Screen name="QuickAnalysis" component={QuickAnalysisScreen} />
+
       <Stack.Screen name="CategoryDetail" component={CategoryDetailScreen} />
       <Stack.Screen name="AddExpense" component={AddExpenseScreen} />
       <Stack.Screen name="Search" component={SearchScreen} />
       <Stack.Screen name="Calendar" component={CalendarScreen} />
       <Stack.Screen name="EditProfile" component={EditProfileScreen} />
       <Stack.Screen name="ProfileExtras" component={ProfileExtrasNavigator} />
+
+      <Stack.Screen name="AccountBalance" component={AccountBalanceScreen} />
+
     </Stack.Navigator>
   );
-}
+};

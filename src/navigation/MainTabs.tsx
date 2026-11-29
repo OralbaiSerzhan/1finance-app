@@ -1,58 +1,21 @@
 import React from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
-import { createBottomTabNavigator, BottomTabBarProps } from '@react-navigation/bottom-tabs';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import HomeScreen from '../screens/HomeScreen';
-import StatsScreen from '../screens/StatsScreen';
-import TransactionsScreen from '../screens/TransactionsScreen';
-import CategoriesScreen from '../screens/CategoriesScreen';
-import ProfileScreen from '../screens/ProfileScreen';
-import { colors } from '../components/FinanceUi';
-
-export type MainTabParamList = {
-  Home: undefined;
-  Analysis: undefined;
-  Transactions: undefined;
-  Categories: undefined;
-  Profile: undefined;
-};
+import { StyleSheet, View } from 'react-native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
+import { COLORS, RADII } from '../constants/theme';
+import { CategoriesScreen } from '../screens/CategoriesScreen';
+import { HomeScreen } from '../screens/HomeScreen';
+import { ProfileScreen } from '../screens/ProfileScreen';
+import { StatsScreen } from '../screens/StatsScreen';
+import { TransactionsScreen } from '../screens/TransactionsScreen';
+import { MainTabParamList } from '../types';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
-const ICONS: Record<keyof MainTabParamList, string> = {
-  Home: '🏠',
-  Analysis: '📊',
-  Transactions: '⇄',
-  Categories: '🗂️',
-  Profile: '👤',
-};
-
-function CustomTabBar({ state, navigation }: BottomTabBarProps) {
-  const insets = useSafeAreaInsets();
-  return (
-    <View style={[s.barWrap, { paddingBottom: Math.max(insets.bottom, 10) }]}>
-      <View style={s.bar}>
-        {state.routes.map((route, index) => {
-          const focused = state.index === index;
-          const name = route.name as keyof MainTabParamList;
-          return (
-            <Pressable
-              key={route.key}
-              onPress={() => navigation.navigate(route.name)}
-              style={[s.item, focused && s.itemActive]}
-            >
-              <Text style={s.icon}>{ICONS[name]}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
-    </View>
-  );
-}
-
-export default function MainTabs() {
+export const MainTabs: React.FC = () => {
   return (
     <Tab.Navigator
+
       tabBar={(props) => <CustomTabBar {...props} />}
       screenOptions={{ headerShown: false }}
     >
@@ -95,3 +58,61 @@ const s = StyleSheet.create({
     color: colors.dark,
   },
 });
+
+      screenOptions={({ route }) => ({
+        headerShown: false,
+        tabBarShowLabel: false,
+        tabBarStyle: styles.tabBar,
+        tabBarIcon: ({ focused }) => {
+          let iconName: keyof typeof Ionicons.glyphMap = 'home-outline';
+          if (route.name === 'HomeTab') iconName = 'home-outline';
+          else if (route.name === 'AnalysisTab') iconName = 'stats-chart-outline';
+          else if (route.name === 'TransactionsTab') iconName = 'swap-horizontal-outline';
+          else if (route.name === 'CategoriesTab') iconName = 'layers-outline';
+          else if (route.name === 'ProfileTab') iconName = 'person-outline';
+
+          return (
+            <View style={[styles.iconWrap, focused && styles.iconWrapActive]}>
+              <Ionicons
+                name={iconName}
+                size={22}
+                color={COLORS.textDark}
+              />
+            </View>
+          );
+        },
+      })}
+    >
+      <Tab.Screen name="HomeTab" component={HomeScreen} />
+      <Tab.Screen name="AnalysisTab" component={StatsScreen} />
+      <Tab.Screen name="TransactionsTab" component={TransactionsScreen} />
+      <Tab.Screen name="CategoriesTab" component={CategoriesScreen} />
+      <Tab.Screen name="ProfileTab" component={ProfileScreen} />
+    </Tab.Navigator>
+  );
+};
+
+const styles = StyleSheet.create({
+  tabBar: {
+    height: 70,
+    backgroundColor: COLORS.cardLight,
+    borderTopWidth: 0,
+    borderTopLeftRadius: RADII.lg,
+    borderTopRightRadius: RADII.lg,
+    paddingHorizontal: 12,
+    paddingBottom: 8,
+    paddingTop: 8,
+    elevation: 8,
+  },
+  iconWrap: {
+    width: 44,
+    height: 44,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  iconWrapActive: {
+    backgroundColor: COLORS.primary,
+  },
+});
+
