@@ -1,4 +1,5 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import type { NavigatorScreenParams } from '@react-navigation/native';
 import LaunchScreen from '../screens/LaunchScreen';
 import OnboardingScreen from '../screens/OnboardingScreen';
 import LoginScreen from '../screens/LoginScreen';
@@ -8,11 +9,15 @@ import SecurityPinScreen from '../screens/SecurityPinScreen';
 import NewPasswordScreen from '../screens/NewPasswordScreen';
 import PasswordChangedScreen from '../screens/PasswordChangedScreen';
 import FingerprintScreen from '../screens/FingerprintScreen';
-import MainTabs from './MainTabs';
+import MainTabs, { MainTabParamList } from './MainTabs';
 import NotificationScreen from '../screens/NotificationScreen';
 import AccountBalanceScreen from '../screens/AccountBalanceScreen';
 import QuickAnalysisScreen from '../screens/QuickAnalysisScreen';
-import type { NavigatorScreenParams } from '@react-navigation/native';
+import CategoryDetailScreen from '../screens/CategoryDetailScreen';
+import AddExpenseScreen from '../screens/AddExpenseScreen';
+import SearchScreen from '../screens/SearchScreen';
+import CalendarScreen from '../screens/CalendarScreen';
+import EditProfileScreen from '../screens/EditProfileScreen';
 import ProfileExtrasNavigator, { ProfileExtrasParamList } from './ProfileExtrasNavigator';
 
 export type RootStackParamList = {
@@ -25,13 +30,17 @@ export type RootStackParamList = {
   NewPassword: undefined;
   PasswordChanged: undefined;
   Fingerprint: undefined;
-  Main: undefined;
+  Main: NavigatorScreenParams<MainTabParamList> | undefined;
   ProfileExtras: NavigatorScreenParams<ProfileExtrasParamList> | undefined;
   Notification: undefined;
   AccountBalance: undefined;
   QuickAnalysis: undefined;
+  CategoryDetail: { categoryName: string };
+  AddExpense: { defaultCategory?: string } | undefined;
+  Search: undefined;
+  Calendar: undefined;
+  EditProfile: undefined;
 };
-
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -51,6 +60,11 @@ export default function RootNavigator() {
       <Stack.Screen name="Notification" component={NotificationScreen} />
       <Stack.Screen name="AccountBalance" component={AccountBalanceScreen} />
       <Stack.Screen name="QuickAnalysis" component={QuickAnalysisScreen} />
+      <Stack.Screen name="CategoryDetail" component={CategoryDetailScreen} />
+      <Stack.Screen name="AddExpense" component={AddExpenseScreen} />
+      <Stack.Screen name="Search" component={SearchScreen} />
+      <Stack.Screen name="Calendar" component={CalendarScreen} />
+      <Stack.Screen name="EditProfile" component={EditProfileScreen} />
       <Stack.Screen name="ProfileExtras" component={ProfileExtrasNavigator} />
     </Stack.Navigator>
   );

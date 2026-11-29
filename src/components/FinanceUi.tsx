@@ -73,6 +73,7 @@ export function BalanceSummary({ balance, expense, percent = 30, goal = '$20,000
 }
 
 type TxProps = {
+  key?: React.Key;
   title: string;
   time: string;
   category: string;

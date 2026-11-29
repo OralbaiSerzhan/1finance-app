@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, Pressable, Alert } from 'react-native';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/RootNavigator';
 import { colors } from '../components/FinanceUi';
 import LogoutDialog from '../components/LogoutDialog';
+import { useFinance } from '../context/FinanceContext';
 
 type Item = { key: string; label: string; icon: string; tone: string };
 
@@ -19,14 +20,14 @@ const ITEMS: Item[] = [
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
-  // Хук ЦЕХТЫҢ ІШІНДЕ болуы керек
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const { profile } = useFinance();
   const [showLogout, setShowLogout] = useState(false);
 
   const onPress = (key: string) => {
     switch (key) {
       case 'edit':
-        Alert.alert('Edit Profile', 'Бұл экран әзірше жасалмаған');
+        navigation.navigate('EditProfile');
         break;
       case 'security':
         navigation.navigate('ProfileExtras', { screen: 'Security' });
@@ -46,6 +47,9 @@ export default function ProfileScreen() {
   return (
     <View style={[s.root, { paddingTop: insets.top }]}>
       <View style={s.topBar}>
+        <Pressable onPress={() => navigation.goBack()} hitSlop={12} style={s.side}>
+          <Text style={s.back}>←</Text>
+        </Pressable>
         <Text style={s.title}>Profile</Text>
         <Pressable style={s.bell} onPress={() => navigation.navigate('Notification')} hitSlop={10}>
           <Text style={{ fontSize: 14 }}>🔔</Text>
@@ -59,8 +63,8 @@ export default function ProfileScreen() {
       </View>
 
       <View style={s.sheet}>
-        <Text style={s.name}>John Smith</Text>
-        <Text style={s.id}>ID: 25030024</Text>
+        <Text style={s.name}>{profile.name}</Text>
+        <Text style={s.id}>ID: {profile.id}</Text>
 
         <View style={{ marginTop: 24 }}>
           {ITEMS.map((it) => (
@@ -95,7 +99,9 @@ const s = StyleSheet.create({
     paddingHorizontal: 24,
     paddingVertical: 12,
   },
-  title: { flex: 1, textAlign: 'center', fontSize: 20, fontWeight: '700', color: colors.dark, marginLeft: 32 },
+  side: { width: 32 },
+  back: { fontSize: 24, color: '#fff' },
+  title: { fontSize: 20, fontWeight: '700', color: colors.dark },
   bell: {
     width: 32,
     height: 32,
@@ -117,7 +123,6 @@ const s = StyleSheet.create({
   },
   sheet: {
     flex: 1,
-    marginTop: 0,
     paddingTop: 64,
     paddingHorizontal: 32,
     backgroundColor: colors.light,
